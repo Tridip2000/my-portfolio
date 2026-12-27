@@ -1,4 +1,4 @@
-import { projects, profile } from "@/data/content";
+import { projects } from "@/data/content";
 import Reveal from "./Reveal";
 
 export default function Projects() {
@@ -8,37 +8,45 @@ export default function Projects() {
         <h2 id="proj-title" className="h2 h2--wide">
           {projects.title}
         </h2>
+        <p className="lede lede--dark">{projects.intro}</p>
       </Reveal>
-      <Reveal>
-        <article className="feature">
-          <h3>{projects.featured.name}</h3>
-          <p>{projects.featured.text}</p>
-          <ul className="tags tags--dark">
-            {projects.featured.tags.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </article>
-      </Reveal>
-      <h3 className="repos__title">{projects.reposTitle}</h3>
-      <ul className="repos">
-        {projects.repos.map((r, i) => (
-          <Reveal key={r.name} delay={i * 0.06}>
-            <li>
-              <a
-                className="repo"
-                href={`${profile.github}/${r.name}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="repo__name">{r.name}</span>
-                <span className="repo__text">{r.text}</span>
-                <span className="repo__tag">{r.tag}</span>
-              </a>
-            </li>
+      <div className="studies">
+        {projects.studies.map((study) => (
+          <Reveal key={study.name}>
+            <article className="study">
+              <div>
+                <h3 className="study__name">{study.name}</h3>
+                <p className="study__kind">{study.kind}</p>
+                <p className="study__summary">{study.summary}</p>
+                <ul className="tags">
+                  {study.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                {study.links.length > 0 && (
+                  <p className="study__links">
+                    {study.links.map(([label, href]) => (
+                      <a key={href} href={href} target="_blank" rel="noreferrer">
+                        {label}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+              <div>
+                <h4>The problem</h4>
+                <p>{study.problem}</p>
+                <h4>What I decided</h4>
+                <ul className="study__decisions">
+                  {study.decisions.map((decision) => (
+                    <li key={decision}>{decision}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </Reveal>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

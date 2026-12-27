@@ -7,9 +7,9 @@ export default function Contact() {
         {contact.title}
       </h2>
       <p className="lede">{contact.text}</p>
-      <div className="hero__actions">
+      <div className="actions">
         {profile.email && (
-          <a className="btn btn--brass" href={`mailto:${profile.email}`}>
+          <a className="btn btn--load" href={`mailto:${profile.email}`}>
             Email me
           </a>
         )}

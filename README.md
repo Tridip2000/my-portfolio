@@ -7,6 +7,7 @@ Animated portfolio built with **Next.js 14**, **TypeScript** and **Framer Motion
 ```bash
 npm install
 npm run dev      # http://localhost:3000
+npm test         # capacity and regression checks (needs Node 22.6+)
 npm run build    # static site in /out
 ```
 
@@ -16,8 +17,7 @@ All text lives in one file: `data/content.ts`. Fill in the items marked `TODO`:
 
 - `profile.role`: your exact job title
 - `profile.linkedin`, `profile.resume`: leave empty to hide a button
-- `projects.featured`: check the Evatril AI invitations description
-- `projects.repos`: a short description of each repository
+- `projects.studies`: the case studies. Only state what you can explain in an interview
 
 Your photo is `public/tridip.jpg`. Replace the file to change it.
 

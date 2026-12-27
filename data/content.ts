@@ -17,25 +17,28 @@ export const profile = {
   resume: "", // TODO: put resume.pdf in /public and set "/resume.pdf"
 };
 
+export const siteUrl = "https://my-portfolio-xi-sage-53.vercel.app";
+
 export const hero = {
   lines: ["I build systems", "that hold up,", "and lead the team", "that ships them."],
   intro:
-    "Full-stack engineer and tech lead at Evatril. Three years of Node.js, Python, PostgreSQL, Redis, AWS and React, now leading a team across web, mobile and AI.",
-  chips: ["Node.js", "PostgreSQL", "AWS"],
+    "Full-stack engineer and tech lead at Evatril. I build web apps in React and Next.js, mobile apps in React Native and Expo, and the Node.js and FastAPI services behind them.",
+  stack: ["React", "Next.js", "React Native CLI", "Expo", "Node.js", "FastAPI", "PostgreSQL", "AWS"],
 };
 
 export const about = {
   paragraphs: [
     "I have spent three years at Evatril, a product company, and today I lead engineering delivery there. I'm 26, and most of what I know about building software I learned by shipping it to real users.",
     "My days are split between hands-on work (database design, queues, deployments, performance) and making sure every person on the team knows what they own and finishes it.",
-    "If I do something twice, I look for a way to automate it.",
+    "If I do something twice, I look for a way to automate it. Right now I'm working through the foundations of machine learning, so I understand the models I connect to products.",
   ],
   facts: [
     ["Role", `${profile.role}, ${profile.company}`],
     ["Experience", `${profile.years} years in a product company`],
-    ["Works with", "Node.js, Python, PostgreSQL, MySQL, Redis"],
+    ["Works with", "Node.js, Python, FastAPI, PostgreSQL, Redis"],
     ["Ships on", "AWS (EC2, S3, RDS) and Docker"],
     ["Builds", "Next.js sites, React Native and Expo apps"],
+    ["Learning", "Machine learning foundations"],
   ] as [string, string][],
 };
 
@@ -70,11 +73,33 @@ export const leadership = {
 
 export const skills = [
   {
+    group: "Web",
+    items: [
+      ["React", "Reusable components, shared state and accessible forms."],
+      ["Next.js", "Server rendering, static export and search-friendly pages."],
+      ["Interface and motion", "Type, colour and animation that work on every screen size."],
+    ],
+  },
+  {
+    group: "Mobile",
+    items: [
+      ["React Native CLI", "Full control of the iOS and Android projects and their native modules."],
+      ["Expo", "Fast iteration on real devices, with less native setup to maintain."],
+      ["App architecture", "Navigation, Redux Toolkit for state, and smooth Reanimated motion."],
+    ],
+  },
+  {
     group: "Backend",
     items: [
       ["Node.js", "APIs, authentication with OAuth, background workers with BullMQ."],
-      ["Python", "Advanced services and workers with Dramatiq and Redis."],
-      ["LLM integration", "Connecting models to products and managing prompts per use case."],
+      ["Python and FastAPI", "Async APIs with SQLAlchemy and Pydantic, plus Dramatiq workers."],
+    ],
+  },
+  {
+    group: "AI and machine learning",
+    items: [
+      ["LLM integration", "Function calling, chat history and one prompt per use case."],
+      ["Machine learning (foundations)", "Regression, gradient descent, train and test splits, error metrics."],
     ],
   },
   {
@@ -92,14 +117,6 @@ export const skills = [
       ["AWS S3", "Storing images, video and generated files off the app server."],
       ["AWS RDS", "Managed databases with backups and scaling room."],
       ["Docker", "Repeatable builds from laptop to server."],
-    ],
-  },
-  {
-    group: "Frontend and mobile",
-    items: [
-      ["React and Next.js", "Fast, animated web apps and admin panels."],
-      ["React Native CLI", "Native-feeling apps with full control of the build."],
-      ["Expo", "Quick iteration and smooth releases for mobile."],
     ],
   },
   {
@@ -138,7 +155,7 @@ export const architecture = {
     },
     db: {
       label: "Database",
-      sub: "PostgreSQL · MySQL · RDS",
+      sub: "PostgreSQL · RDS",
       text: "Indexed queries, paginated reads, separate staging and production databases, and migrations tested before they reach production.",
     },
     s3: {
@@ -155,7 +172,7 @@ export const experience = {
   items: [
     {
       title: "Data and environments",
-      text: "Set up two staging databases in PostgreSQL and planned how migrations are written and run.",
+      text: "Set up separate PostgreSQL staging databases and a migration plan, so schema changes are tried before production.",
     },
     {
       title: "Queues and background jobs",
@@ -167,11 +184,11 @@ export const experience = {
     },
     {
       title: "Web panels",
-      text: "Optimized the invitation panel, tested the OAuth flow end to end, and shipped guest import on web.",
+      text: "Optimized the invitation panel, tested sign-in with OAuth end to end, and shipped guest import.",
     },
     {
-      title: "Themes and content",
-      text: "Removed duplicate and weak themes, reviewed every Hindu wedding theme, and completed Save the Date.",
+      title: "Product quality",
+      text: "Led a full review of the theme catalogue, cut duplicates and weak designs, and completed Save the Date.",
     },
     {
       title: "Mobile app",
@@ -181,21 +198,124 @@ export const experience = {
 };
 
 export const projects = {
-  title: "Projects",
-  // TODO: check this description and add a link or screenshots when you can.
-  featured: {
-    name: "Evatril AI invitations",
-    text: "An AI-assisted way to create invitations on Evatril. Each occasion has its own prompt, managed from the admin panel, and LLM calls run in background workers so the app stays fast. I also trace why AI output can differ between staging and production.",
-    tags: ["LLM integration", "Python", "Dramatiq", "Redis", "Next.js admin"],
-  },
-  reposTitle: "On GitHub",
-  // TODO: replace these short descriptions with your own.
-  repos: [
-    { name: "Evatril_Vendor", text: "Vendor-side code for the Evatril platform.", tag: "JavaScript" },
-    { name: "Evatril_Venue_Project_new", text: "Venue-side code for the Evatril platform.", tag: "JavaScript" },
-    { name: "my-portfolio", text: "An earlier version of this portfolio.", tag: "Web" },
-    { name: "tridip-demo", text: "Practice project from early in my Git journey.", tag: "Demo" },
+  title: "Three systems, and the decisions behind them",
+  intro:
+    "Most of my work lives in private repositories, so here is the thinking instead of the code. I'm happy to walk through any of it on a call.",
+  studies: [
+    {
+      name: "Daily Expense Tracker",
+      kind: "Personal project, public code",
+      summary: "An expense tracker split into a React app, a Node.js API and a separate FastAPI analytics service.",
+      problem:
+        "Reports need heavy grouping and totals. Run inside the main API, they compete with the requests people are waiting for.",
+      decisions: [
+        "Moved reporting into its own async FastAPI service with eight endpoints and a pooled PostgreSQL connection.",
+        "Cached repeat reads in Redis and cleared them on every write, so lists stay fast and correct.",
+        "Queued email and push notifications in BullMQ. Failed pushes are tried up to three times, with a longer wait each time.",
+        "Gave the AI assistant tools that read real reports. The signed-in user's id is set by the server, never by the model.",
+      ],
+      tags: ["FastAPI", "Node.js", "React", "PostgreSQL", "Redis", "BullMQ", "Gemini", "Docker"],
+      links: [
+        ["FastAPI service", "https://github.com/Tridip2000/daily-expense-analytics-service"],
+        ["Main API", "https://github.com/Tridip2000/daily-expense-main"],
+        ["Frontend", "https://github.com/Tridip2000/daily-expense-frontend"],
+      ],
+    },
+    {
+      name: "DukaanLink",
+      kind: "In development, private code",
+      summary: "Ordering, billing and customer credit for distributors, local shops and their customers.",
+      problem:
+        "Shops lose their connection in the middle of a sale. A bill must survive that, and must never be counted twice when it syncs.",
+      decisions: [
+        "Each bill gets an id on the phone and a unique key in the database, so sending it twice changes nothing.",
+        "Money is stored as whole numbers in the smallest unit, which removes rounding errors.",
+        "Order updates lock the row first, so two people cannot move the same order at once.",
+        "Credit balances are worked out from ledger entries, never stored, so they cannot drift.",
+      ],
+      tags: ["NestJS", "Next.js", "PostgreSQL", "Drizzle", "Offline sync", "Docker"],
+      links: [],
+    },
+    {
+      name: "Evatril AI invitations",
+      kind: "Company product, private code",
+      summary: "An AI-assisted way to create invitations, with a separate prompt for each occasion.",
+      problem:
+        "Calls to an AI model are slow and their timing is hard to predict. Inside a request, they hold up the whole app.",
+      decisions: [
+        "Model calls run in background workers, so the app stays responsive while an invitation is written.",
+        "Prompts are managed from the admin panel, so wording can change without a deploy.",
+        "Traced why the same prompt gave different results in staging and production.",
+      ],
+      tags: ["Python", "Dramatiq", "Redis", "LLM integration", "Next.js admin"],
+      links: [["Visit Evatril", "https://www.evatril.com/"]],
+    },
+  ] as {
+    name: string;
+    kind: string;
+    summary: string;
+    problem: string;
+    decisions: string[];
+    tags: string[];
+    links: [string, string][];
+  }[],
+};
+
+export const apps = {
+  title: "One product on web, iOS and Android",
+  intro: "Switch the platform and the same React screen adapts. Your guest list stays as you left it. Try it.",
+  platforms: [
+    {
+      id: "web",
+      name: "React and Next.js",
+      bar: "yourapp.com/guests",
+      when: "When people arrive from a link or a search",
+      points: [
+        "Pages are rendered ahead of time, so they open fast and search engines can read them.",
+        "One layout adapts from a phone browser to a wide desktop.",
+        "Updates go live with a deploy, with no app store wait.",
+      ],
+    },
+    {
+      id: "cli",
+      name: "React Native CLI",
+      bar: "9:41",
+      when: "When the app needs full native control",
+      points: [
+        "The iOS and Android projects are mine to change, down to the build settings.",
+        "Custom native modules and SDKs can be added directly.",
+        "It suits large apps with video, payments and heavy animation.",
+      ],
+    },
+    {
+      id: "expo",
+      name: "Expo",
+      bar: "9:41",
+      when: "When speed to a working app matters most",
+      points: [
+        "Changes show on a real phone in seconds while I build.",
+        "Camera, notifications and other device features come ready to use.",
+        "JavaScript fixes can reach users without a new store build.",
+      ],
+    },
   ],
+};
+
+export const capacity = {
+  title: "How many servers does it need?",
+  intro:
+    "Move the sliders to size a system. This is the estimate I start with, before a load test replaces it with real numbers.",
+  principles: [
+    ["Stability", "Run a spare instance, retry with growing delays, and make repeat requests harmless."],
+    ["Optimization", "Measure first. Then index, cache and remove the slowest step."],
+    ["Scalability", "Keep services stateless and move slow work to queues, so adding servers is enough."],
+  ] as [string, string][],
+};
+
+export const learning = {
+  title: "Machine learning, from the ground up",
+  intro:
+    "I'm at the foundations stage. This small model predicts order volume with linear regression, trained by gradient descent in your browser. The data is made up for the demo.",
 };
 
 export const contact = {
