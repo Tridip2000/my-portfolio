@@ -100,6 +100,14 @@ export default function Architecture() {
           })}
         </svg>
 
+        <div className="arch__list" role="group" aria-label="Choose a part of the stack">
+          {(Object.keys(layout) as Key[]).map((k) => (
+            <button key={k} type="button" aria-pressed={k === active} onClick={() => setActive(k)}>
+              {architecture.nodes[k].label}
+            </button>
+          ))}
+        </div>
+
         <div className="arch__detail" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div
